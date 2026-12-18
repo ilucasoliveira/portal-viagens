@@ -1,70 +1,70 @@
-# Bora · portal de viagens
+# Bora · travel portal
 
-Portal de viagens feito com **Next.js (App Router)**, **React**, **TypeScript** e **CSS Modules**. Apresenta quatro destinos brasileiros, cada um com página própria: Rio de Janeiro, Salvador, Foz do Iguaçu e Ouro Preto.
+A travel portal built with **Next.js (App Router)**, **React**, **TypeScript** and **CSS Modules**. It presents four Brazilian destinations, each with its own page: Rio de Janeiro, Salvador, Foz do Iguaçu and Ouro Preto.
 
-Exercício do curso da EBAC sobre Next.js e componentização.
+Built as an exercise for the EBAC course module on Next.js and component design. The site's content is in Portuguese.
 
-## Funcionalidades
+## Features
 
-- Página inicial com apresentação e acesso aos destinos.
-- Lista de destinos em cards reutilizáveis.
-- Página de cada destino em rota dinâmica (`/destinos/[id]`).
-- Página de "não encontrado" para destinos que não existem.
-- Menu que marca a seção atual.
-- Layout responsivo, foco visível no teclado e link "Pular para o conteúdo".
+- Home page with an introduction and links to the destinations.
+- Destination list made of reusable cards.
+- One page per destination on a dynamic route (`/destinos/[id]`).
+- "Not found" page for destinations that don't exist.
+- Menu that highlights the current section.
+- Responsive layout, visible keyboard focus and a "Skip to content" link.
 
-## Decisões técnicas
+## Technical decisions
 
-- As páginas dos destinos são geradas no build com `generateStaticParams`.
-- Um destino inexistente chama `notFound()`.
-- Só o `Menu` é Client Component (`use client`), porque precisa de `usePathname` para saber a página atual. O resto roda no servidor.
-- Cada componente tem o próprio `.module.css`. O CSS global guarda só o básico e os estilos de acessibilidade.
+- Destination pages are generated at build time with `generateStaticParams`.
+- An unknown destination calls `notFound()`.
+- Only the `Menu` is a Client Component (`use client`), because it needs `usePathname` to know the current page. Everything else runs on the server.
+- Each component has its own `.module.css`. The global CSS only holds the basics and the accessibility styles.
 
-## Tecnologias
+## Tech stack
 
-- Next.js 16 (App Router), React 19 e TypeScript
+- Next.js 16 (App Router), React 19 and TypeScript
 - CSS Modules
 - ESLint
 
-## Como rodar
+## Getting started
 
-Requisitos: Node.js 20.9 ou superior e npm.
+Requirements: Node.js 20.9 or newer and npm.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Abra http://localhost:3000.
+Open http://localhost:3000.
 
-| Comando | O que faz |
+| Command | What it does |
 |---|---|
-| `npm run lint` | Valida o código com ESLint |
-| `npm run build` | Gera a versão de produção |
-| `npm start` | Roda a versão de produção |
+| `npm run lint` | Checks the code with ESLint |
+| `npm run build` | Builds the production version |
+| `npm start` | Runs the production version |
 
-## Estrutura
+## Project structure
 
 ```text
 src/
   app/
-    page.tsx               # página inicial
-    destinos/page.tsx      # lista de destinos
-    destinos/[id]/page.tsx # página de cada destino
-    not-found.tsx          # página de não encontrado
-  components/              # Layout, Menu e CardDestino
-  data/destinos.ts         # dados dos destinos
-  types/destino.ts         # tipo Destino
-  styles/                  # estilos globais e da página
-public/images/             # fotos dos destinos
+    page.tsx               # home page
+    destinos/page.tsx      # destination list
+    destinos/[id]/page.tsx # page for each destination
+    not-found.tsx          # not found page
+  components/              # Layout, Menu and CardDestino
+  data/destinos.ts         # destination data
+  types/destino.ts         # Destino type
+  styles/                  # global and page styles
+public/images/             # destination photos
 ```
 
-## Créditos das imagens
+## Image credits
 
-As fotos são do Wikimedia Commons e mantêm suas licenças originais. Autores e licenças estão em [CREDITOS-IMAGENS.md](CREDITOS-IMAGENS.md).
+The photos come from Wikimedia Commons and keep their original licenses. Authors and licenses are listed in [CREDITOS-IMAGENS.md](CREDITOS-IMAGENS.md).
 
-## Autor
+## Author
 
-Feito por **Lucas de Oliveira**, desenvolvedor back-end Python.
+Built by **Lucas de Oliveira**, Python back-end developer.
 
-[ilucasoliveira.dev](https://ilucasoliveira.dev) · [LinkedIn](https://www.linkedin.com/in/ilucasoliveira/) · [GitHub](https://github.com/ilucasoliveira)
+[ilucasoliveira.dev](https://ilucasoliveira.dev/en/) · [LinkedIn](https://www.linkedin.com/in/ilucasoliveira/) · [GitHub](https://github.com/ilucasoliveira)
